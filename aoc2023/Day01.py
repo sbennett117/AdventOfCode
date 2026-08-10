@@ -7,7 +7,7 @@ def part1():
         stripped = regex.findall(r"[0-9]", str)
         return int(stripped[0] + stripped[-1])
 
-    with open("./inputs/Day1.txt") as r:
+    with open("./inputs/Day01.txt") as r:
         input = r.read().splitlines()
         input = map(transform, input)
         print(sum(input))
