@@ -2,7 +2,7 @@
 
 Repository to hold solutions to the puzzles at https://adventofcode.com.
 
-# Current Progress (xxx)
+# Current Progress (2026)
 
 | Day    | Progress  |
 | ------ | --------- |
