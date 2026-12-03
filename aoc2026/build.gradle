@@ -5,3 +5,18 @@ plugins {
 repositories {
     mavenCentral()
 }
+
+dependencies {
+    implementation "org.slf4j:slf4j-api:2.0.17"
+    runtimeOnly "org.slf4j:slf4j-simple:2.0.17"
+}
+sourceSets {
+    main {
+        java.srcDirs = ["java"]
+        resources.srcDirs = ["resources"]
+    }
+}
+
+application {
+    mainClass = "com.sbennett117.aoc.Main"
+}

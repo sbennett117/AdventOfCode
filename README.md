@@ -6,7 +6,7 @@ Repository to hold solutions to the puzzles at https://adventofcode.com.
 
 | Day    | Progress  |
 | ------ | --------- |
-| Day xx |           |
+| Day 01 | Two Stars |
 
 # History
 
