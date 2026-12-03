@@ -5,3 +5,5 @@ obj/
 *.sln
 /.idea/
 /out/
+*/.gradle/
+*/build/
