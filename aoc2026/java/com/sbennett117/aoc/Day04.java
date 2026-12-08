@@ -12,23 +12,19 @@ public class Day04 {
     private final Pattern island = Pattern.compile("[roygbv]+");
 
     public int partOne() {
-        List<String> input = List.of("""
-                rgbrgbrgbr
-                ?rv
-                o??v???y
-                ??bg?v??
-                ??b?????
-                ???
-                """.split("\n"));
+        List<String> input = new Utils().readInput("Day04.txt");
         return input.stream().map(this::evaluateBarcode).reduce(Integer::sum).orElse(0);
     }
 
     private int evaluateBarcode(String barcode) {
-        log.info("Checking {}", barcode);
         List<Character> characters = barcode.chars().mapToObj(c -> (char) c).toList();
         if (characters.contains('?')) {
             if (characters.stream().allMatch(c -> c.equals('?'))) {
                 log.info("{} contains only wildcards", barcode);
+                return 1;
+            }
+            if (characters.stream().distinct().count() == 2) {
+                log.info("{} contains only wildcards and one char", barcode);
                 return 1;
             }
             var islands = island.matcher(barcode).results().filter(MatchResult::hasMatch).toList();
@@ -38,21 +34,21 @@ public class Day04 {
             }
         }
         for (int i = 0; i < barcode.length(); i++) {
-            for (int j = 1; j + i < barcode.length(); j++) {
+            for (int j = 2; j + i < barcode.length(); j++) {
                 if (evaluateMatch(i, j, barcode)) return j;
             }
         }
-        return 0;
+        log.info("{} has no matches", barcode);
+        return barcode.length();
     }
 
     private boolean evaluateMatch(int start, int length, String barcode) {
-        int partition = 1;
-        while (start + length * (partition + 1) < barcode.length()) {
-            for (int i = 0; i < length; i++) {
-                if (!matchChars(barcode.charAt(start + i), barcode.charAt(start + i + length * partition)))
-                    return false;
+        for (int i = start; i < length; i++) {
+            char target = barcode.charAt(i);
+            for (int j = i + length; j < barcode.length(); j += length) {
+                if (target == '?') target = barcode.charAt(j);
+                else if (!matchChars(target, barcode.charAt(j))) return false;
             }
-            partition += 1;
         }
         log.info("{} match found: {}", barcode, barcode.substring(start, length));
         return true;
