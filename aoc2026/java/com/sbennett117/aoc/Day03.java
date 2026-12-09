@@ -23,12 +23,43 @@ public class Day03 {
         return count;
     }
 
+    public int partTwo() {
+        String[] input = readInput().toArray(new String[0]);
+        int count = 0;
+        for (int i = 0; i < input.length; i++) {
+            for (int j = 0; j < input[0].length(); j++) {
+                if (input[i].charAt(j) == '#') {
+                    count += scanForNonGridSquares(input, i, j);
+                }
+            }
+        }
+
+        return count;
+    }
+
     private int scanForSquares(String[] input, int startX, int startY) {
         int count = 0;
         for (int i = 1; i + startX < input.length && i + startY < input[0].length(); i++) {
             if (input[startX].charAt(startY + i) == '#' && input[startX + i].charAt(startY) == '#' && input[startX + i].charAt(startY + i) == '#') {
                 count += 1;
-//                log.info("Square discovered: ({}, {}) to ({}, {})", startX, startY, startX + i, startY + i);
+            }
+        }
+        return count;
+    }
+
+    private int scanForNonGridSquares(String[] input, int x1, int y1) {
+        int count = 0;
+        for (int height = 1; height + x1 < input.length; height++) {
+            for (int width = 0; width + y1 < input[0].length(); width++) {
+                int x2 = x1 + height;
+                int y2 = y1 + width;
+                int x3 = x2 + width;
+                int y3 = y2 - height;
+                int x4 = x1 + width;
+                int y4 = y1 - height;
+                if (input[x2].charAt(y2) == '#' && x3 < input.length && y3 >= 0 && input[x3].charAt(y3) == '#'
+                        && x4 < input.length && y4 >= 0 && input[x4].charAt(y4) == '#')
+                    count++;
             }
         }
         return count;
@@ -46,5 +77,6 @@ public class Day03 {
 
     static void main() {
         log.info("Result 1: {}", new Day03().partOne());
+        log.info("Result 2: {}", new Day03().partTwo());
     }
 }
