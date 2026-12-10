@@ -40,12 +40,13 @@ public class Day06 {
         List<List<Integer>> edges = connections.get(corner).stream().map(i -> mapEdge(corner, i)).toList();
         // scan one of those row-by-row
         List<List<Integer>> rows = new ArrayList<>(List.of(edges.getFirst()));
+        log.info(rowToString(rows.getLast()));
         for (int i = 1; i < rows.getFirst().size() - 1; i++) {
             rows.add(mapRow(edges.getLast().get(i), rows.getLast()));
-            log.info(rowToString(rows.getLast()));
+            log.info("{}: {}", i, rowToString(rows.getLast()));
         }
 
-        return rows.get(Math.floorDiv(rows.size() - 1, 2)).get(Math.floorDiv(rows.getFirst().size(), 2));
+        return rows.get(Math.floorDiv(rows.size(), 2)).get(Math.floorDiv(rows.getFirst().size(), 2));
     }
 
     private List<Integer> mapEdge(Integer startCorner, Integer next) {
@@ -70,8 +71,13 @@ public class Day06 {
         for (int i = 1; i < previousRow.size() - 1; i++) {
             // get the connections of both this and the next one down-and-along
             // there should be an overlap of one - that's the new next
-            var target = previousRow.get(i + 1);
-            row.add(connections.get(row.get(i)).stream().filter(j -> connections.get(j).contains(target)).findAny().get());
+            var target = connections.get(previousRow.get(i + 1));
+            var newCell = connections.get(row.get(i))
+                    .stream()
+                    .filter(j -> target.contains(j) && !previousRow.contains(j))
+                    .toList();
+            if (newCell.size() == 1) row.add(newCell.getFirst());
+            else throw new IllegalStateException();
         }
         return row;
     }
