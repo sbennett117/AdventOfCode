@@ -11,7 +11,7 @@ Repository to hold solutions to the puzzles at https://adventofcode.com.
 | Day 03 | Two Stars |
 | Day 04 | Two Stars |
 | Day 05 | Two Stars |
-| Day 06 | One Star  |
+| Day 06 | Two Stars |
 
 # History
 
